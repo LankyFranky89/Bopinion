@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: BinderGrinder
+## Notes: Shows clearly whether a crafted item is Bind on Pickup before you craft it.
+## Author: Frank
+## Version: 1.0
+## SavedVariables: BinderGrinderDB
+
+BinderGrinder.lua
