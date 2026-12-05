@@ -1,8 +1,8 @@
 ## Interface: 16001
-## Title: BinderGrinder
+## Title: Bopinion
 ## Notes: Shows clearly whether a crafted item is Bind on Pickup before you craft it.
 ## Author: Frank
 ## Version: 1.0
-## SavedVariables: BinderGrinderDB
+## SavedVariables: BopinionDB
 
-BinderGrinder.lua
+Bopinion.lua

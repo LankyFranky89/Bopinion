@@ -1,4 +1,6 @@
-# BinderGrinder
+# Bopinion
+
+*Get a second BoPinion before you craft.*
 
 A WoW Forever addon that tells you clearly whether a crafted item is **Bind on Pickup** before you craft it.
 
@@ -9,10 +11,10 @@ A WoW Forever addon that tells you clearly whether a crafted item is **Bind on P
 - Works with the trade skill window, the Enchanting craft window and the newer Professions window
 
 ## Commands
-- `/bg` – show current settings
-- `/bg tags` – toggle the list tags
-- `/bg boe` – toggle the green BoE/BoU tags
-- `/bg confirm` – toggle the BoP confirm popup
+- `/bop` – show current settings
+- `/bop tags` – toggle the list tags
+- `/bop boe` – toggle the green BoE/BoU tags
+- `/bop confirm` – toggle the BoP confirm popup
 
 ## Install
-Copy the `BinderGrinder` folder into `World of Warcraft\_forever_\Interface\AddOns` and `/reload`.
+Copy the `Bopinion` folder into `World of Warcraft\_forever_\Interface\AddOns` and `/reload`.

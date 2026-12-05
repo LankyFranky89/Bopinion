@@ -1,10 +1,10 @@
--- BinderGrinder: warns about Bind on Pickup results before crafting.
+-- Bopinion: warns about Bind on Pickup results before crafting.
 -- Red "BoP" / green "BoE" tags in the recipe list, and a confirm popup on Create for BoP.
 -- Supports the classic TradeSkillFrame, the classic CraftFrame (Enchanting) and the modern ProfessionsFrame.
 
 local ADDON = ...
 local BG = CreateFrame("Frame")
-BinderGrinderDB = BinderGrinderDB or {}
+BopinionDB = BopinionDB or {}
 
 local DEFAULTS = { tags = true, boe = true, confirm = true }
 
@@ -32,14 +32,14 @@ local function TooltipBind(link)
   end
   if not lines then
     if not scanTip then
-      scanTip = CreateFrame("GameTooltip", "BinderGrinderScanTip", nil, "GameTooltipTemplate")
+      scanTip = CreateFrame("GameTooltip", "BopinionScanTip", nil, "GameTooltipTemplate")
       scanTip:SetOwner(WorldFrame, "ANCHOR_NONE")
     end
     scanTip:ClearLines()
     pcall(scanTip.SetHyperlink, scanTip, link)
     lines = {}
     for i = 2, math.min(scanTip:NumLines(), 6) do
-      local fs = _G["BinderGrinderScanTipTextLeft" .. i]
+      local fs = _G["BopinionScanTipTextLeft" .. i]
       lines[#lines + 1] = fs and fs:GetText()
     end
   end
@@ -70,7 +70,7 @@ end
 
 local function TagText(bind)
   if bind == "BOP" then return RED .. "BoP|r" end
-  if not BinderGrinderDB.boe then return "" end
+  if not BopinionDB.boe then return "" end
   if bind == "BOE" then return GREEN .. "BoE|r" end
   if bind == "BOU" then return GREEN .. "BoU|r" end
   return ""
@@ -82,7 +82,7 @@ local function SetTag(button, bind)
     fs:SetPoint("RIGHT", button, "RIGHT", -4, 0)
     button.bgTag = fs
   end
-  if BinderGrinderDB.tags and bind then
+  if BopinionDB.tags and bind then
     button.bgTag:SetText(TagText(bind))
     button.bgTag:Show()
   else
@@ -128,8 +128,8 @@ end
 ------------------------------------------------------------
 -- Confirm popup
 ------------------------------------------------------------
-StaticPopupDialogs["BINDERGRINDER_CONFIRM"] = {
-  text = RED .. "BIND ON PICKUP|r\n\n%s\n\nwill be soulbound to you and can't be traded or sold on the AH.\nCraft it anyway?",
+StaticPopupDialogs["BOPINION_CONFIRM"] = {
+  text = RED .. "Get a second BoPinion!|r\n\n%s is BIND ON PICKUP:\nit will be soulbound to you and can't be traded or sold on the AH.\nCraft it anyway?",
   button1 = "Craft",
   button2 = CANCEL,
   OnAccept = function(self, data) if data and data.go then data.go() end end,
@@ -145,10 +145,10 @@ local function GuardButton(button, getLink)
   button:SetScript("OnClick", function(self, ...)
     local args = { ... }
     local go = function() if orig then orig(self, unpack(args)) end end
-    if not BinderGrinderDB.confirm or IsShiftKeyDown() then return go() end
+    if not BopinionDB.confirm or IsShiftKeyDown() then return go() end
     local ok, link = pcall(getLink)
     if ok and link and BindOf(link) == "BOP" then
-      StaticPopup_Show("BINDERGRINDER_CONFIRM", link, nil, { go = go })
+      StaticPopup_Show("BOPINION_CONFIRM", link, nil, { go = go })
     else
       go()
     end
@@ -273,7 +273,7 @@ BG:RegisterEvent("GET_ITEM_INFO_RECEIVED")
 BG:SetScript("OnEvent", function(self, event, arg)
   if event == "ADDON_LOADED" then
     if arg == ADDON then
-      for k, v in pairs(DEFAULTS) do if BinderGrinderDB[k] == nil then BinderGrinderDB[k] = v end end
+      for k, v in pairs(DEFAULTS) do if BopinionDB[k] == nil then BopinionDB[k] = v end end
     end
     pcall(HookTradeSkill); pcall(HookCraft); pcall(HookProfessions)
   elseif event == "GET_ITEM_INFO_RECEIVED" then
@@ -284,19 +284,18 @@ BG:SetScript("OnEvent", function(self, event, arg)
   end
 end)
 
-SLASH_BINDERGRINDER1 = "/bg"
-SLASH_BINDERGRINDER2 = "/bindergrinder"
-SlashCmdList.BINDERGRINDER = function(msg)
+SLASH_BOPINION1 = "/bop"
+SlashCmdList.BOPINION = function(msg)
   msg = (msg or ""):lower():match("^%s*(%S*)")
-  local db = BinderGrinderDB
-  local p = function(s) print("|cffff8040BinderGrinder|r: " .. s) end
+  local db = BopinionDB
+  local p = function(s) print("|cffff8040Bopinion|r: " .. s) end
   local onoff = function(v) return v and (GREEN .. "on|r") or (RED .. "off|r") end
   if msg == "tags" then db.tags = not db.tags; p("list tags " .. onoff(db.tags))
   elseif msg == "boe" then db.boe = not db.boe; p("green BoE tags " .. onoff(db.boe))
   elseif msg == "confirm" then db.confirm = not db.confirm; p("BoP confirm popup " .. onoff(db.confirm))
   else
     p("tags " .. onoff(db.tags) .. ", BoE tags " .. onoff(db.boe) .. ", confirm " .. onoff(db.confirm))
-    p(GREY .. "/bg tags  |  /bg boe  |  /bg confirm  —  Shift-click Create to skip the popup|r")
+    p(GREY .. "/bop tags  |  /bop boe  |  /bop confirm  —  Shift-click Create to skip the popup|r")
   end
   RefreshAll()
 end
